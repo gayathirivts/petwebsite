@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalozza - Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f5f5f5;
+  color:#222;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+  background:#efefef;
+  padding:8px 50px;
+  font-size:13px;
+  display:flex;
+  gap:30px;
+  color:#555;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  background:#1f4ed8;
+  padding:14px 50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:#fff;
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:20px;
+}
+
+.search{
+  background:#fff;
+  border-radius:20px;
+  padding:6px 15px;
+  width:350px;
+}
+
+.search input{
+  border:none;
+  outline:none;
+  width:100%;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+  color:#fff;
+  font-size:14px;
+  align-items:center;
+}
+
+.cart-badge{
+  background:#ffd700;
+  color:#1f4ed8;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ================= CATEGORY NAV ================= */
+.cat-nav{
+  background:#1f4ed8;
+  padding:8px 50px 14px;
+  display:flex;
+  gap:30px;
+  font-size:14px;
+  color:#fff;
+  border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* ================= PAGE ================= */
+.page{
+  padding:40px 60px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#777;
+  margin-bottom:15px;
+}
+
+.shipping-msg{
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.progress{
+  height:6px;
+  background:#dcdcdc;
+  border-radius:4px;
+  margin-bottom:25px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  width:75%;
+  height:100%;
+  background:#1f4ed8;
+}
+
+/* ================= LAYOUT ================= */
+.cart-layout{
+  display:flex;
+  gap:40px;
+  align-items:flex-start;
+}
+
+/* ================= LEFT CART ================= */
+.cart-left{
+  flex:1;
+}
+
+.cart-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.cart-table th{
+  text-align:left;
+  font-size:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid #ddd;
+}
+
+.cart-table td{
+  padding:18px 0;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+  vertical-align:middle;
+}
+
+.product-info{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.product-info img{
+  width:60px;
+  height:80px;
+  object-fit:cover;
+}
+
+.qty-box{
+  display:flex;
+  border:1px solid #ccc;
+  width:70px;
+  height:28px;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8px;
+}
+
+.qty-box span{
+  cursor:pointer;
+}
+
+/* Coupon */
+.coupon{
+  margin:20px 0;
+  display:flex;
+  gap:10px;
+}
+
+.coupon input{
+  padding:8px 12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  width:200px;
+}
+
+.coupon button{
+  background:#1f4ed8;
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Green Free Cards */
+.free-products{
+  display:flex;
+  gap:25px;
+  margin:25px 0;
+}
+
+.free-card{
+  background:#8EDC8A;
+  padding:20px;
+  text-align:center;
+  width:220px;
+  font-size:14px;
+  border-radius:4px;
+}
+
+/* Info icons */
+.info-row{
+  display:flex;
+  gap:50px;
+  margin-top:30px;
+  font-size:14px;
+  color:#555;
+}
+
+/* ================= RIGHT SUMMARY ================= */
+.summary{
+  width:360px;
+  background:#fff;
+  padding:25px;
+}
+
+.summary h3{
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.summary hr{
+  border:none;
+  border-top:1px solid #ddd;
+  margin:15px 0;
+}
+
+.checkout-btn{
+  width:100%;
+  background:#1f4ed8;
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:20px;
+  font-weight:600;
+  cursor:pointer;
+  margin:15px 0;
+}
+
+.payment-icons{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:10px 0;
+  font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#1f4ed8;
+  padding:50px 60px;
+  color:#fff;
+  margin-top:60px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.footer-col{
+  min-width:160px;
+}
+
+.footer-col h4{
+  margin-bottom:15px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.subscribe input{
+  width:200px;
+  padding:8px;
+  margin-bottom:8px;
+  border:none;
+}
+
+.subscribe button{
+  width:200px;
+  padding:8px;
+  background:#fff;
+  color:#1f4ed8;
+  border:none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1000px){
+  .cart-layout{
+    flex-direction:column;
+  }
+  .summary{
+    width:100%;
+  }
+  .footer-container{
+    flex-direction:column;
+    gap:30px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="top-bar">
+  <span>📞 +91-1234567890</span>
+  <span>✉️ Support@petpalooza.com</span>
+</div>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="logo">PetPalozza</div>
+  <div class="search"><input type="text" placeholder="Search for products"></div>
+  <div class="nav-links">
+    <span>Home</span>
+    <span>About</span>
+    <span>Contact</span>
+    <span>Log In</span>
+    <span style="display:flex;align-items:center;gap:5px;">Cart <div class="cart-badge">1</div></span>
+  </div>
+</div>
+
+<div class="cat-nav">
+  <span>Dog ▼</span>
+  <span>Cat ▼</span>
+  <span>Small pets ▼</span>
+  <span>Pet Service ▼</span>
+  <span>Shop by Brand ▼</span>
+  <span>Shop by Breed ▼</span>
+  <span>Consult a Vet ▼</span>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <div class="breadcrumb">
+    Home / Dog / Turkey, Chickpea & Sweet Potato | Small Breed 2Kg / cart
+  </div>
+
+  <div class="shipping-msg">Your order qualifies for free shipping!</div>
+
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
+
+  <div class="cart-layout">
+
+    <!-- LEFT -->
+    <div class="cart-left">
+
+      <table class="cart-table">
+        <tr>
+          <th>Remove</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Sub Total</th>
+        </tr>
+
+        <tr>
+          <td>X</td>
+          <td>
+            <div class="product-info">
+              <img src="https://via.placeholder.com/60x80">
+              <div>
+                <strong>Turkey, Chickpea & Sweet Potato Small Breed 2Kg</strong>
+              </div>
+            </div>
+          </td>
+          <td>₹ 1,899</td>
+          <td>
+            <div class="qty-box">
+              <span>-</span>
+              <span>1</span>
+              <span>+</span>
+            </div>
+          </td>
+          <td>₹ 1,899</td>
+        </tr>
+      </table>
+
+      <div class="coupon">
+        <input type="text" placeholder="Coupon code">
+        <button>Apply coupon</button>
+      </div>
+
+      <div class="free-products">
+        <div class="free-card">Free products<br>dog food combo 5 kg, turkey</div>
+        <div class="free-card">Free products<br>dog food 2 kg turkey</div>
+        <div class="free-card">Free products<br>dog food 2 kg chicken</div>
+      </div>
+
+      <div class="info-row">
+        <div>☎ Have a question?<br><small>Our experts are here</small></div>
+        <div>🔒 Secure shopping<br><small>Protected by SSL</small></div>
+        <div>🛡 Privacy protection<br><small>Your privacy is our priority</small></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="summary">
+      <h3>Card Totals</h3>
+
+      <div class="summary-row">
+        <span>Sub total</span>
+        <span>₹ 1,899</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>₹99.00</span>
+      </div>
+
+      <hr>
+
+      <div class="summary-row">
+        <strong>Total</strong>
+        <strong>₹ 1,998</strong>
+      </div>
+
+      <button class="checkout-btn">Proceed to Checkout</button>
+
+      <div class="payment-icons">
+        GPay | Mastercard | PayPal | VISA
+      </div>
+
+      <p style="font-size:13px;color:#666;margin-top:10px;">
+        14 Days Money Back Guarantee
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h4>PetPalozza</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li>Privacy policy</li>
+        <li>Refund & returns policy</li>
+        <li>Shipping policy</li>
+        <li>Terms & conditions</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>For Subscribe,</h4>
+      <div class="subscribe">
+        <input type="email" placeholder="Email">
+        <button>Subscribe Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

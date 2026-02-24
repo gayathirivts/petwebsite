@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalozza - Consult a Vet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f2f2f2;
+  color:#222;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+  background:#efefef;
+  padding:8px 60px;
+  font-size:13px;
+  display:flex;
+  gap:30px;
+  color:#555;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  background:#1f4ed8;
+  padding:14px 60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:#fff;
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:20px;
+}
+
+.search{
+  background:#fff;
+  border-radius:20px;
+  padding:6px 15px;
+  width:350px;
+}
+
+.search input{
+  border:none;
+  outline:none;
+  width:100%;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+  color:#fff;
+  font-size:14px;
+}
+
+/* ================= CATEGORY NAV ================= */
+.cat-nav{
+  background:#1f4ed8;
+  padding:8px 60px 14px;
+  display:flex;
+  gap:30px;
+  font-size:14px;
+  color:#fff;
+  border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* ================= PAGE ================= */
+.page{
+  padding:30px 60px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#777;
+  margin-bottom:15px;
+}
+
+/* ================= HERO SECTION ================= */
+.hero{
+  position:relative;
+}
+
+.hero img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.hero-content{
+  position:absolute;
+  right:40px;
+  top:40px;
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  color:#fff;
+  max-width:320px;
+}
+
+.hero-content button{
+  margin-top:15px;
+  padding:8px 20px;
+  background:#1f4ed8;
+  border:none;
+  color:#fff;
+  border-radius:4px;
+}
+
+/* ================= FEATURE BAR ================= */
+.feature-bar{
+  background:#1f4ed8;
+  color:#fff;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+  font-size:14px;
+}
+
+/* ================= ISSUE ICONS ================= */
+.issue-section{
+  margin-top:30px;
+  text-align:center;
+}
+
+.issue-icons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+.issue-card{
+  text-align:center;
+}
+
+.issue-circle{
+  width:90px;
+  height:90px;
+  background:#c7e6f3;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  margin-bottom:10px;
+  font-size:24px;
+}
+
+/* ================= GREEN CTA ================= */
+.green-section{
+  background:#8EDC8A;
+  margin-top:40px;
+  padding:40px 0;
+  text-align:center;
+}
+
+.green-section img{
+  width:600px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+.green-section button{
+  padding:10px 25px;
+  background:#1f4ed8;
+  color:#fff;
+  border:none;
+  border-radius:4px;
+}
+
+/* ================= DOCTOR SECTION ================= */
+.doctor-section{
+  margin-top:40px;
+  text-align:center;
+}
+
+.doctor-cards{
+  margin-top:25px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.doctor-card{
+  background:#fff;
+  width:30%;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.doctor-card img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  margin-bottom:10px;
+}
+
+/* ================= FOOTER ================= */
+.main-footer{
+  background:#1f4ed8;
+  padding:60px 70px 30px;
+  color:#fff;
+  margin-top:60px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.footer-col{
+  min-width:160px;
+  flex:1;
+}
+
+.footer-logo{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:20px;
+  margin-bottom:20px;
+}
+
+.footer-col h4{
+  margin-bottom:15px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.social-icons{
+  display:flex;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.subscribe-box{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.subscribe-box input{
+  padding:8px;
+  border:none;
+}
+
+.subscribe-box button{
+  padding:8px;
+  background:#fff;
+  color:#1f4ed8;
+  border:none;
+}
+
+@media(max-width:1000px){
+  .issue-icons{flex-wrap:wrap;gap:20px;}
+  .doctor-cards{flex-direction:column;gap:20px;}
+  .doctor-card{width:100%;}
+  .green-section img{width:90%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <span>📞 +91-1234567890</span>
+  <span>✉️ Support@petpalooza.com</span>
+</div>
+
+<div class="navbar">
+  <div class="logo">🐾 PetPalozza</div>
+  <div class="search"><input type="text" placeholder="Search for products"></div>
+  <div class="nav-links">
+    <span>Home</span>
+    <span>About</span>
+    <span>Contact</span>
+    <span>Log In</span>
+    <span>Cart</span>
+  </div>
+</div>
+
+<div class="cat-nav">
+  <span>Dog ▼</span>
+  <span>Cat ▼</span>
+  <span>Small pets ▼</span>
+  <span>Pet Service ▼</span>
+  <span>Shop by Brand ▼</span>
+  <span>Shop by Breed ▼</span>
+  <span>Consult a Vet ▼</span>
+</div>
+
+<div class="page">
+
+<div class="breadcrumb">Home / Consult a Vet</div>
+
+<div class="hero">
+  <img src="https://via.placeholder.com/1200x300">
+  <div class="hero-content">
+    <p>Instant and complete vet care whenever you are.</p>
+    <button>Consult Now</button>
+  </div>
+</div>
+
+<div class="feature-bar">
+  <div>✔ Verified Doctors</div>
+  <div>✔ Free follow-up</div>
+  <div>✔ Medicine delivery</div>
+</div>
+
+<div class="issue-section">
+  <div class="issue-icons">
+    <div class="issue-card">
+      <div class="issue-circle">+</div>
+      <p>General Checkup</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">🐾</div>
+      <p>Skin issues</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">🦴</div>
+      <p>Digestive issues</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">🐶</div>
+      <p>Paws & Limbs</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">👂</div>
+      <p>Ear issues</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">👁</div>
+      <p>Eye issues</p>
+    </div>
+    <div class="issue-card">
+      <div class="issue-circle">🥗</div>
+      <p>Nutrition</p>
+    </div>
+  </div>
+</div>
+
+<div class="green-section">
+  <img src="https://via.placeholder.com/800x300">
+  <p>Get Stress-Free Pet Care from the comfort of your home</p>
+  <button>Consult Now</button>
+</div>
+
+<div class="doctor-section">
+  <h3>Access our expert vets from anywhere</h3>
+  <div class="doctor-cards">
+    <div class="doctor-card">
+      <img src="https://via.placeholder.com/80">
+      <p><strong>Dr. Aishwarya</strong></p>
+      <p>Veterinary Services</p>
+    </div>
+    <div class="doctor-card">
+      <img src="https://via.placeholder.com/80">
+      <p><strong>Dr. Bhuvana</strong></p>
+      <p>Specializing in Dermatitis</p>
+    </div>
+    <div class="doctor-card">
+      <img src="https://via.placeholder.com/80">
+      <p><strong>Dr. Akash</strong></p>
+      <p>General Medicine</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <div class="footer-logo">🐾 PetPalozza</div>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li>Privacy policy</li>
+        <li>Refund & returns policy</li>
+        <li>Shipping policy</li>
+        <li>Terms & conditions</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <div class="social-icons">
+        <span>📘</span>
+        <span>📸</span>
+        <span>▶️</span>
+        <span>🟢</span>
+      </div>
+      <p>Call: +91-1234567890</p>
+      <p>Email: support@petpalooza.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>For Subscribe</h4>
+      <div class="subscribe-box">
+        <input type="email" placeholder="Email">
+        <button>Subscribe Now</button>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>

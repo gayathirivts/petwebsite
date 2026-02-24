@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - PetPalooza</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --blue-primary: #1e40af;
+      --blue-secondary: #1e3a8a;
+      --green-primary: #a6a106;
+      --green-secondary: #21bdca;
+      --gray-light: #f9fafb;
+      --gray-medium: #6b7280;
+      --gray-dark: #374151;
+      --border-radius: 0.75rem;
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+      --btn-gradient: linear-gradient(315deg, #21bdca, #39a606);
+    }
+
+    /* Custom scroll hide for horizontal scroll */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Dropdown menu styles */
+    nav ul li.group {
+      position: relative;
+    }
+    nav ul li.group > ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--blue-secondary);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-md);
+      min-width: 10rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 50;
+    }
+    nav ul li.group:hover > ul,
+    nav ul li.group:focus-within > ul {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    nav ul li.group > ul li {
+      padding: 0.5rem 1rem;
+      white-space: nowrap;
+    }
+    nav ul li.group > ul li a {
+      color: white;
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: block;
+    }
+    nav ul li.group > ul li a:hover,
+    nav ul li.group > ul li a:focus {
+      color: var(--green-primary);
+      outline: none;
+    }
+
+    /* Card border radius and shadow */
+    .card {
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid #d1d5db; /* Tailwind gray-300 */
+    }
+
+    /* Icon circle for sign-in prompt */
+    .icon-circle {
+      border-radius: 9999px;
+      background-color: #e5e7eb; /* Tailwind gray-200 */
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Quick link cards */
+    .quick-link-card {
+      border-radius: var(--border-radius);
+      border: 1px solid #d1d5db;
+      box-shadow: none;
+      transition: box-shadow 0.2s ease;
+    }
+    .quick-link-card:hover,
+    .quick-link-card:focus-within {
+      box-shadow: var(--shadow-md);
+      outline: none;
+    }
+
+    /* Browse topics cards */
+    .browse-topic-card {
+      border-radius: var(--border-radius);
+      border: 1px solid #d1d5db;
+      box-shadow: none;
+      transition: box-shadow 0.2s ease;
+    }
+    .browse-topic-card:hover,
+    .browse-topic-card:focus-within {
+      box-shadow: var(--shadow-md);
+      outline: none;
+    }
+
+    /* Sign in button */
+    .btn-signin {
+      background-color: var(--green-primary);
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.3s ease;
+    }
+    .btn-signin:hover,
+    .btn-signin:focus {
+      background-color: #2f7d00;
+      outline: none;
+    }
+
+    /* Arrow icon circle for quick links and browse topics */
+    .arrow-circle {
+      background-color: var(--green-primary);
+      color: white;
+      border-radius: 9999px;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: background-color 0.3s ease;
+    }
+    .arrow-circle:hover,
+    .arrow-circle:focus {
+      background-color: #13007d;
+      outline: none;
+    }
+
+    /* Footer social icons spacing */
+    .footer-social a {
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    .footer-social a:hover,
+    .footer-social a:focus {
+      color: var(--green-primary);
+      outline: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      nav ul.md\\:flex {
+        display: none;
+      }
+      nav .mobile-menu-button {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-gray-800">
+
+  <!-- Top Contact Bar -->
+  <header class="bg-gray-100 text-gray-700 text-sm flex justify-center items-center gap-6 py-1 px-4 sm:px-6 md:px-12 select-none">
+    <div class="flex items-center gap-2">
+      <!-- Phone icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.21 1.09L8.5 11.5a11.042 11.042 0 005 5l1.232-1.232a1 1 0 011.09-.21l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C7.716 21 3 16.284 3 10V5z" />
+      </svg>
+      <a href="tel:+911234567890" class="hover:underline" aria-label="Call us at 1234567890">+91-1234567890</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <!-- Email icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 8h18" />
+      </svg>
+      <a href="mailto:support@petpalooza.com" class="hover:underline" aria-label="Email support@petpalooza.com">Support@petpalooza.com</a>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="bg-blue-700 text-white flex flex-wrap items-center justify-between px-4 sm:px-6 md:px-12 py-3 sticky top-0 z-30 shadow-md select-none" aria-label="Primary Navigation">
+    <div class="flex items-center space-x-4">
+      <a href="index.html" class="flex items-center space-x-2 font-extrabold text-xl" aria-label="PetPalooza Home">
+        <!-- Logo paw icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>PetPalooza</span>
+      </a>
+    </div>
+
+    <div class="flex-1 max-w-xl mx-4">
+      <label for="search" class="sr-only">Search for products</label>
+      <div class="relative text-gray-600 focus-within:text-gray-400">
+        <input id="search" type="search" name="search" placeholder="Search for products" class="w-full py-2 pl-10 pr-4 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent" />
+        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <ul class="hidden md:flex items-center space-x-6 font-semibold text-sm">
+      <li><a href="index.html" class="hover:text-green-400 transition">Home</a></li>
+      <li><a href="#" class="hover:text-green-400 transition">About</a></li>
+      <li><a href="contact.html" class="hover:text-green-400 transition font-bold">Contact</a></li>
+      <li><a href="#" class="hover:text-green-400 transition">Log In</a></li>
+      <li>
+        <button aria-label="Cart" class="relative hover:text-green-400 transition focus:outline-none focus:ring-2 focus:ring-green-400 rounded">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13l-1.5-7M7 13h10m-6 8a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
+          </svg>
+          <span class="absolute -top-1 -right-2 bg-green-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center font-bold">1</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 mt-6 mb-16">
+    <nav class="text-xs text-gray-600 mb-3 select-none" aria-label="Breadcrumb">
+      <ol class="list-none p-0 inline-flex">
+        <li class="flex items-center">
+          <a href="index.html" class="hover:underline">Home</a>
+          <span class="mx-2">/</span>
+        </li>
+        <li class="text-gray-900 font-semibold" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-lg font-bold mb-6 select-none">Contact Us</h1>
+
+    <!-- Sign-in prompt card -->
+    <section class="card flex items-center gap-4 p-4 mb-8" role="region" aria-label="Sign in prompt">
+      <div class="icon-circle" aria-hidden="true">
+        <!-- User icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 6.196 9 9 0 015.12 17.804z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+      <div class="flex-1">
+        <p class="text-sm font-semibold text-gray-900 select-none">Getting help is easy</p>
+        <p class="text-xs text-gray-600 select-none">Sign in to get help with recent orders</p>
+      </div>
+      <button class="btn-signin" type="button" aria-label="Sign in to your account">Sign in</button>
+    </section>
+
+    <!-- Quick Links -->
+    <section aria-labelledby="quick-links-heading" class="mb-8">
+      <h2 id="quick-links-heading" class="text-sm font-semibold mb-4 select-none">Quick Links</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Track order -->
+        <a href="#" class="quick-link-card flex items-center justify-between p-4 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Track order - View the status of your order">
+          <div class="flex items-center gap-3">
+            <!-- Truck icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6a2 2 0 012-2h3l4 4v4a2 2 0 01-2 2h-1M3 13h4l3 3" />
+            </svg>
+            <div>
+              <p class="text-sm font-bold text-gray-900">Track order</p>
+              <p class="text-xs text-gray-600">View the status of your order</p>
+            </div>
+          </div>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+
+        <!-- Return order -->
+        <a href="#" class="quick-link-card flex items-center justify-between p-4 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Return order - Return and view the items in your order">
+          <div class="flex items-center gap-3">
+            <!-- Box icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4-9-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v10" />
+            </svg>
+            <div>
+              <p class="text-sm font-bold text-gray-900">Return order</p>
+              <p class="text-xs text-gray-600">Return and view the items in your order</p>
+            </div>
+          </div>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+
+        <!-- Chat with vet -->
+        <a href="#" class="quick-link-card flex items-center justify-between p-4 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Chat with vet - View the status of your order">
+          <div class="flex items-center gap-3">
+            <!-- Chat bubble icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.888L3 20l1.888-4.255A8.959 8.959 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <div>
+              <p class="text-sm font-bold text-gray-900">Chat with vet</p>
+              <p class="text-xs text-gray-600">View the status of your order</p>
+            </div>
+          </div>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Browse Topics -->
+    <section aria-labelledby="browse-topics-heading" class="mb-8">
+      <h2 id="browse-topics-heading" class="text-sm font-semibold mb-4 select-none">Browse Topics</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <a href="#" class="browse-topic-card flex items-center justify-between p-3 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Order related">
+          <p class="text-xs text-gray-700">Order related</p>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+        <a href="#" class="browse-topic-card flex items-center justify-between p-3 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Return & cancellations related">
+          <p class="text-xs text-gray-700 flex items-center gap-1">
+            <!-- Box icon small -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4-9-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v10" />
+            </svg>
+            Return &amp; cancellations related
+          </p>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+        <a href="#" class="browse-topic-card flex items-center justify-between p-3 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="Payments & refund related">
+          <p class="text-xs text-gray-700 flex items-center gap-1">
+            <!-- Document icon small -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 4H7a2 2 0 01-2-2V6a2 2 0 012-2h5l5 5v9a2 2 0 01-2 2z" />
+            </svg>
+            Payments &amp; refund related
+          </p>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+        <a href="#" class="browse-topic-card flex items-center justify-between p-3 focus:outline-none focus:ring-2 focus:ring-green-400" tabindex="0" aria-label="General enquiry">
+          <p class="text-xs text-gray-700">General enquiry</p>
+          <div class="arrow-circle" aria-hidden="true">→</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Get in touch -->
+    <section aria-labelledby="get-in-touch-heading" class="text-sm text-gray-700 select-none">
+      <h2 id="get-in-touch-heading" class="font-semibold mb-1">Get in touch</h2>
+      <p class="mb-2">If you have any inquiries, feel free to contact us</p>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:gap-6">
+        <div class="flex items-center gap-2 mb-1 sm:mb-0">
+          <!-- Phone icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.21 1.09L8.5 11.5a11.042 11.042 0 005 5l1.232-1.232a1 1 0 011.09-.21l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C7.716 21 3 16.284 3 10V5z" />
+          </svg>
+          <span>Call to 1234567890</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Email icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 8h18" />
+          </svg>
+          <span>support@petpalooza.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white py-12 px-6 sm:px-12 md:px-24 select-none" role="contentinfo">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
+      <!-- About Us -->
+      <div>
+        <h3 class="font-bold mb-4">PetPalooza</h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:underline">About Us</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact Us</a></li>
+          <li><a href="#" class="hover:underline">Shop</a></li>
+          <li><a href="#" class="hover:underline">Blog</a></li>
+          <li><a href="#" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Categories -->
+      <div>
+        <h3 class="font-bold mb-4">Categories</h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:underline">Dog</a></li>
+          <li><a href="#" class="hover:underline">Cat</a></li>
+          <li><a href="#" class="hover:underline">Small pets</a></li>
+          <li><a href="#" class="hover:underline">Pet Service</a></li>
+          <li><a href="#" class="hover:underline">Shop by Brand</a></li>
+          <li><a href="#" class="hover:underline">Shop by Breed</a></li>
+          <li><a href="#" class="hover:underline">Consult a Vet</a></li>
+        </ul>
+      </div>
+      <!-- Support -->
+      <div>
+        <h3 class="font-bold mb-4">Support</h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:underline">Privacy policy</a></li>
+          <li><a href="#" class="hover:underline">Refund &amp; returns policy</a></li>
+          <li><a href="#" class="hover:underline">Shipping policy</a></li>
+          <li><a href="#" class="hover:underline">Terms &amp; conditions</a></li>
+        </ul>
+      </div>
+      <!-- Follow -->
+      <div>
+        <h3 class="font-bold mb-4">Follow</h3>
+        <div class="footer-social flex space-x-4">
+          <a href="#" aria-label="Facebook" class="hover:text-green-400 transition">📘</a>
+          <a href="#" aria-label="Instagram" class="hover:text-green-400 transition">📸</a>
+          <a href="#" aria-label="YouTube" class="hover:text-green-400 transition">▶️</a>
+          <a href="#" aria-label="WhatsApp" class="hover:text-green-400 transition">🟢</a>
+        </div>
+      </div>
+      <!-- Subscribe -->
+      <div>
+        <h3 class="font-bold mb-4">For Subscribe,</h3>
+        <form action="#" method="post" class="flex flex-col space-y-3" aria-label="Subscribe to newsletter">
+          <input type="email" name="email" placeholder="Email" required class="px-3 py-2 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400" />
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-md shadow-md transition">Subscribe Now</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

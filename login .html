@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPalooza · Click only dropdown icon to show panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background: #f2f5f7;
+            display: flex;
+            justify-content: center;
+        }
+        .page-container {
+            max-width: 1280px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin: 20px;
+        }
+
+        /* ----- TOP SMALL GREY BAR ----- */
+        .top-grey {
+            background: #eef2f2;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #1f3b2d;
+            font-weight: 500;
+            border-bottom: 1px solid #d0dbdb;
+        }
+        .top-left {
+            display: flex;
+            gap: 30px;
+        }
+        .top-right {
+            font-weight: 600;
+            color: #1f4ed8;
+        }
+
+        /* ----- MAIN BLUE NAVBAR ----- */
+        .main-nav {
+            background: #1f4ed8;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            font-weight: 800;
+            font-size: 22px;
+        }
+        .paw-icon {
+            font-size: 26px;
+        }
+        .search-wrapper {
+            flex: 1;
+            max-width: 360px;
+            position: relative;
+        }
+        .search-wrapper input {
+            width: 100%;
+            padding: 12px 22px;
+            border-radius: 0;
+            border: none;
+            background: white;
+            font-size: 14px;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .search-wrapper::after {
+            content: "🔍";
+            position: absolute;
+            right: 16px;
+            top: 10px;
+            font-size: 16px;
+            color: #7a7a7a;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            margin-left: auto;
+        }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-right .active {
+            color: #f5c542;
+        }
+        .cart-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .cart-badge {
+            background: #f5c542;
+            color: #1f4ed8;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+        }
+
+        /* ----- SECONDARY NAV (each trigger has icon-only click) ----- */
+        .secondary-nav {
+            background: #1f4ed8;
+            padding: 0 40px 12px 40px;
+            display: flex;
+            gap: 32px;
+            border-top: 1px solid #3d6ae8;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .dropdown-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .category-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 5px 0;
+            pointer-events: none;  /* text does not trigger click */
+        }
+        .dropdown-icon {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 0 5px 4px;
+        }
+        .dropdown-icon::after {
+            content: "▼";
+            font-size: 10px;
+            margin-left: 4px;
+            opacity: 0.8;
+        }
+        /* dropdown panels - hidden by default, show when target is active */
+        .dropdown-check {
+            display: none;
+        }
+        .dropdown-panel {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            z-index: 1500;
+            padding: 28px 32px;
+            border-radius: 0;
+            min-width: 600px;
+            max-width: 780px;
+            border: 1px solid #cfdecf;
+            margin-top: 8px;
+        }
+        .dropdown-check:target + .dropdown-panel {
+            display: block;
+        }
+        .close-overlay {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: 300;
+            color: #555;
+            text-decoration: none;
+            line-height: 1;
+        }
+        .close-overlay:hover {
+            color: #000;
+        }
+        /* panel layouts */
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .panel-col p {
+            font-weight: 800;
+            color: #1f5e3c;
+            border-bottom: 1px solid #cae0d0;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .panel-col ul {
+            list-style: none;
+        }
+        .panel-col li {
+            font-size: 14px;
+            color: #2f4d3a;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+        .panel-col li:hover {
+            color: #e0671a;
+        }
+        .panel-small {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .brand-item {
+            background: #eef7ee;
+            border: 1px solid #c6dfcb;
+            padding: 10px 14px;
+            font-weight: 600;
+            color: #1a532e;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ----- BREADCRUMB ----- */
+        .breadcrumb-area {
+            padding: 20px 40px 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e9e9;
+        }
+        .breadcrumb {
+            font-size: 15px;
+            color: #2e4a38;
+        }
+        .account-heading {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1d412a;
+        }
+
+        /* ----- GREEN STRIP ----- */
+        .green-strip-headers {
+            background: #d2f0d2;
+            margin: 20px 40px 10px 40px;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .green-strip-headers h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1b4e2a;
+        }
+
+        /* ----- TWO COLUMN LOGIN ----- */
+        .columns-login {
+            padding: 20px 40px 40px 40px;
+            display: flex;
+            gap: 50px;
+            position: relative;
+        }
+        .login-col {
+            flex: 1;
+        }
+        .login-col h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1d412d;
+            margin-bottom: 20px;
+        }
+        .login-col label {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1f422f;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .login-col input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #c0d2c2;
+            border-radius: 0;
+            margin-bottom: 18px;
+            font-size: 15px;
+            outline: none;
+        }
+        .login-btn {
+            background: #1f4ed8;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-bottom: 14px;
+        }
+        .login-btn:hover {
+            background: #1436a0;
+        }
+        .forgot-link {
+            color: #1f4ed8;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: #3b6a4d;
+            font-size: 18px;
+            padding: 0 10px;
+        }
+
+        .new-col {
+            flex: 1;
+        }
+        .new-col h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1d412d;
+            margin-bottom: 16px;
+        }
+        .new-col p {
+            font-size: 15px;
+            color: #2d523b;
+            line-height: 1.5;
+            margin-bottom: 26px;
+            max-width: 340px;
+        }
+        .create-btn {
+            background: transparent;
+            border: 2px solid #1f4ed8;
+            color: #1f4ed8;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-bottom: 16px;
+        }
+        .create-btn:hover {
+            background: #eef2ff;
+        }
+        .or-text {
+            font-weight: 600;
+            color: #3b6250;
+            font-size: 16px;
+        }
+
+        /* ----- FOOTER ----- */
+        .footer {
+            background: #1f4ed8;
+            color: white;
+            padding: 48px 40px 30px;
+            margin-top: 20px;
+        }
+        .footer-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .footer-col {
+            min-width: 140px;
+        }
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #ffefcb;
+        }
+        .footer-col a, .footer-col p {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .footer-col a:hover {
+            color: white;
+        }
+        .social-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .subscribe-box {
+            display: flex;
+            margin-top: 12px;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        .subscribe-box input {
+            flex: 1;
+            padding: 12px 18px;
+            border: none;
+            outline: none;
+            background: white;
+            font-size: 14px;
+        }
+        .subscribe-box button {
+            background: #f5c542;
+            color: #1f4ed8;
+            border: none;
+            padding: 0 22px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .subscribe-box button:hover {
+            background: #e5b532;
+        }
+        .get-touch p {
+            margin-bottom: 5px;
+        }
+
+        /* @media (max-width: 900px) {
+            .columns-login { flex-direction: column; }
+            .or-divider { align-self: center; margin: 20px 0; }
+            .top-grey { flex-direction: column; align-items: flex-start; gap: 6px; }
+        } */
+    </style>
+</head>
+<body>
+<div class="page-container">
+
+    <!-- TOP GREY BAR -->
+    <div class="top-grey">
+        <div class="top-left">
+            <span>📞 +91-1234567890</span>
+            <span>✉️ Support@petpalooza.com</span>
+        </div>
+        <div class="top-right">Log in</div>
+    </div>
+
+    <!-- MAIN BLUE NAVBAR -->
+    <div class="main-nav">
+        <div class="logo-area">
+            <span class="paw-icon">🐾</span> PetPalooza
+        </div>
+        <div class="search-wrapper">
+            <input type="text" placeholder="Search for products">
+        </div>
+        <div class="nav-right">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#" class="active">Log In</a>
+            <a href="#" class="cart-wrap">
+                🛒 Cart <span class="cart-badge">1</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- SECONDARY NAV: text not clickable, only dropdown icon shows panel -->
+    <div class="secondary-nav">
+        <!-- Dog -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Dog</span>
+            <a href="#dogPanel" class="dropdown-icon"></a>
+            <div id="dogPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel">
+                <a href="#" class="close-overlay">&times;</a>
+                <div class="panel-grid">
+                    <div class="panel-col">
+                        <p>Dry & wet food</p>
+                        <ul><li>Dry Dog Food</li><li>Wet Dog Food</li><li>Veg Dog Food</li><li>Grain Free Dog Food</li><li>Human Grade Food</li><li>Low Grain Dog Food</li><li>Prescription Dog Food</li><li>Puppy Food</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Clothing</p>
+                        <ul><li>T-shirts</li><li>Raincoat</li><li>Sweaters</li><li>Special Occasion Wear</li><li>Hoodies & Sweatshirts</li><li>Jackets</li><li>Socks</li><li>Dresses</li><li>Bandana</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Dog toys</p>
+                        <ul><li>Rope Toys</li><li>Tough Chew Toys</li><li>Chew Toys</li><li>Plush Toys</li><li>Interactive Toys</li><li>Squeezy Toys</li><li>Ball Toys</li><li>Fetch Toys</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Health care</p>
+                        <ul><li>Skin Care</li><li>Eye Care</li><li>Digestion And Immunity</li><li>Hip And Joint Care</li><li>Dental Care</li><li>Calcium Supplements</li><li>Ear Care</li><li>Deworming</li><li>Tick And Flea Solutions</li><li>Antibiotics</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Dog beds & mats</p>
+                        <ul><li>Dog Beds</li><li>Dog Cushions</li><li>Dog Blankets</li><li>Dog Mats</li><li>Wooden Furniture</li><li>Dog Tents</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cat -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Cat</span>
+            <a href="#catPanel" class="dropdown-icon"></a>
+            <div id="catPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel">
+                <a href="#" class="close-overlay">&times;</a>
+                <div class="panel-grid" style="grid-template-columns:repeat(4,1fr);">
+                    <div class="panel-col">
+                        <p>Dry & wet food</p>
+                        <ul><li>Kitten Food</li><li>Canned Cat Food</li><li>Dry Cat Food</li><li>Gravy Cat Food</li><li>Prescription Cat Food</li><li>Grain Free Cat Food</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Creamy & natural treats</p>
+                        <ul><li>Creamy Cat Treats</li><li>Natural Cat Treats</li></ul>
+                        <p style="margin-top:15px;">Cat toys</p>
+                        <ul><li>Cat Interactive Toys</li><li>Catnip Plush Toy</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Grooming</p>
+                        <ul><li>Brushes And Combs</li><li>Cat Shampoos And Conditioners</li><li>Paw And Nail Care Trimmers And Tools</li><li>Waterless Care Bathing Supply</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Cleaning & odor control</p>
+                        <ul><li>Wipes And Stain Removers</li><li>Diapers And Lint Rollers</li><li>Cat Deodorizers</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small pets -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Small pets</span>
+            <a href="#smallPanel" class="dropdown-icon"></a>
+            <div id="smallPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel" style="min-width:350px;">
+                <a href="#" class="close-overlay">&times;</a>
+                <div class="panel-small">
+                    <div class="panel-col"><p>Small Pets</p><ul><li>Hamsters</li><li>Guinea pigs</li><li>Rabbits</li><li>Rats</li><li>Fish</li></ul></div>
+                    <div class="panel-col"><p>more</p><ul><li>Gerbil</li><li>Chinchilla</li></ul></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pet Service -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Pet Service</span>
+            <a href="#servicePanel" class="dropdown-icon"></a>
+            <div id="servicePanel" class="dropdown-check"></div>
+            <div class="dropdown-panel" style="min-width:500px;">
+                <a href="#" class="close-overlay">&times;</a>
+                <div style="display:flex; gap:40px;">
+                    <div class="panel-col">
+                        <p>Pet Services</p>
+                        <ul><li>Grooming Salon</li><li>Training Classes</li><li>Pet Hostel Boarding</li><li>Doggie Day Camp</li><li>Veterinary Care</li></ul>
+                    </div>
+                    <div class="panel-col">
+                        <p>Adoption</p>
+                        <ul><li>Pet Adoption</li><li>Petpalooza Charities</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop by Brand -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Shop by Brand</span>
+            <a href="#brandPanel" class="dropdown-icon"></a>
+            <div id="brandPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel" style="min-width:620px;">
+                <a href="#" class="close-overlay">&times;</a>
+                <p style="font-weight:800; font-size:20px; margin-bottom:15px;">Brands</p>
+                <div class="brand-grid">
+                    <span class="brand-item">Pedigree</span><span class="brand-item">ROYAL CANIN</span><span class="brand-item">whiskas</span>
+                    <span class="brand-item">BRUNOS</span><span class="brand-item">WILD</span><span class="brand-item">esentia</span>
+                    <span class="brand-item">Sheba</span><span class="brand-item">Farmina</span><span class="brand-item">PetFoods</span>
+                    <span class="brand-item">WHYCHOOSE</span><span class="brand-item">Lozalo</span><span class="brand-item">me-O</span>
+                    <span class="brand-item" style="grid-column:span 2;">"Where there're cats there's always Me-O"</span>
+                    <span class="brand-item">Orjen</span><span class="brand-item">TaiO</span><span class="brand-item">Belletta</span>
+                    <span class="brand-item">Uadonni</span><span class="brand-item">drools</span>
+                    <span class="brand-item">Feed real.Feed clean.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop by Breed -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Shop by Breed</span>
+            <a href="#breedPanel" class="dropdown-icon"></a>
+            <div id="breedPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel" style="min-width:280px;">
+                <a href="#" class="close-overlay">&times;</a>
+                <ul style="list-style:none; font-size:15px;"><li>Labrador</li><li>Golden Retriever</li><li>German Shepherd</li><li>Poodle</li><li>Beagle</li><li>Persian Cat</li><li>Siamese</li></ul>
+            </div>
+        </div>
+
+        <!-- Consult a Vet -->
+        <div class="dropdown-wrapper">
+            <span class="category-text">Consult a Vet</span>
+            <a href="#vetPanel" class="dropdown-icon"></a>
+            <div id="vetPanel" class="dropdown-check"></div>
+            <div class="dropdown-panel" style="min-width:250px;">
+                <a href="#" class="close-overlay">&times;</a>
+                <p>📅 Book appointment<br>📞 Video call<br>🏥 Find a vet near you</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-area">
+        <div class="breadcrumb">🏠 Home / Log in</div>
+        <div class="account-heading">Account</div>
+    </div>
+
+    <!-- GREEN STRIP -->
+    <div class="green-strip-headers">
+        <h2>Returning customer</h2>
+        <h2>New customer</h2>
+    </div>
+
+    <!-- LOGIN FORM SECTION -->
+    <div class="columns-login">
+        <div class="login-col">
+            <h3>Returning customer</h3>
+            <label>Email *</label>
+            <input type="email" value="">
+            <label>Password *</label>
+            <input type="password" value="">
+            <button class="login-btn">Login</button>
+            <div><a href="#" class="forgot-link">Forget your password?</a></div>
+        </div>
+
+        <div class="or-divider">Or</div>
+
+        <div class="new-col">
+            <h3>New customer</h3>
+            <p>Register with us for a faster checkout, to track the status of your order and more.</p>
+            <button class="create-btn">Create an account</button>
+            <div class="or-text">Or</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>🐾 PetPalooza</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Shop</a>
+                <a href="#">Blog</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <a href="#">Dog</a>
+                <a href="#">Cat</a>
+                <a href="#">Fish</a>
+                <a href="#">Rats</a>
+                <a href="#">Rabbits</a>
+                <a href="#">Hamsters</a>
+                <a href="#">Guinea pigs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Privacy policy</a>
+                <a href="#">Refund & returns policy</a>
+                <a href="#">Shipping policy</a>
+                <a href="#">Terms & conditions</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow</h4>
+                <div class="social-row">
+                    <span>📘</span>
+                    <span>📸</span>
+                    <span>▶️</span>
+                    <span>💬</span>
+                </div>
+                <h4 style="margin-top:16px;">Get in Touch</h4>
+                <p>Call: +91-1234567890</p>
+                <p>Email: support@petpalooza.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>For Subscribe,</h4>
+                <div class="subscribe-box">
+                    <input type="email" placeholder="Email">
+                    <button>Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div> <!-- end page-container -->
+</body>
+</html>

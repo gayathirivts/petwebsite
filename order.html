@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Completion - PetPalozza</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f5f5f5;
+  color:#222;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+  background:#efefef;
+  padding:8px 50px;
+  font-size:13px;
+  display:flex;
+  gap:30px;
+  color:#555;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  background:#1f4ed8;
+  padding:14px 50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:#fff;
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:20px;
+}
+
+.search{
+  background:#fff;
+  border-radius:20px;
+  padding:6px 15px;
+  width:350px;
+}
+
+.search input{
+  border:none;
+  outline:none;
+  width:100%;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+  color:#fff;
+  font-size:14px;
+  align-items:center;
+}
+
+.cart-badge{
+  background:#ffd700;
+  color:#1f4ed8;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ================= CATEGORY NAV ================= */
+.cat-nav{
+  background:#1f4ed8;
+  padding:8px 50px 14px;
+  display:flex;
+  gap:30px;
+  font-size:14px;
+  color:#fff;
+  border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* ================= PAGE ================= */
+.page{
+  padding:40px 60px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#777;
+  margin-bottom:30px;
+}
+
+/* ================= THANK YOU CARD ================= */
+.success-wrapper{
+  display:flex;
+  justify-content:center;
+}
+
+.success-card{
+  background:#8EDC8A;
+  width:520px;
+  padding:40px 50px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.success-card h2{
+  font-size:22px;
+  font-weight:600;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.success-card p{
+  font-size:14px;
+  text-align:center;
+  color:#1a3c1a;
+  margin-bottom:25px;
+}
+
+.billing{
+  margin-top:15px;
+}
+
+.billing h4{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+
+.billing-row{
+  display:flex;
+  gap:40px;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.billing-row span:first-child{
+  width:80px;
+  font-weight:500;
+}
+
+.back-btn{
+  display:block;
+  margin:25px auto 0;
+  background:#1f4ed8;
+  color:#fff;
+  border:none;
+  padding:10px 35px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#1f4ed8;
+  padding:50px 60px;
+  color:#fff;
+  margin-top:60px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.footer-col{
+  min-width:160px;
+}
+
+.footer-col h4{
+  margin-bottom:15px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.subscribe input{
+  width:200px;
+  padding:8px;
+  margin-bottom:8px;
+  border:none;
+}
+
+.subscribe button{
+  width:200px;
+  padding:8px;
+  background:#fff;
+  color:#1f4ed8;
+  border:none;
+}
+
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+}
+
+/* ================= RESPONSIVE ================= */
+/* @media(max-width:900px){
+  .footer-container{
+    flex-direction:column;
+    gap:30px;
+  }
+  .success-card{
+    width:100%;
+  }
+} */
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📞 +91-1234567890</span>
+  <span>✉️ Support@petpalooza.com</span>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">PetPalozza</div>
+  <div class="search"><input type="text" placeholder="Search for products"></div>
+  <div class="nav-links">
+    <span>Home</span>
+    <span>About</span>
+    <span>Contact</span>
+    <span>Log In</span>
+    <span style="display:flex;align-items:center;gap:5px;">Cart <div class="cart-badge">1</div></span>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <span>Dog ▼</span>
+  <span>Cat ▼</span>
+  <span>Small pets ▼</span>
+  <span>Pet Service ▼</span>
+  <span>Shop by Brand ▼</span>
+  <span>Shop by Breed ▼</span>
+  <span>Consult a Vet ▼</span>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+  <div class="breadcrumb">
+    Home / Dog/Turkey, Chickpea & Sweet Potato | Small Breed 2Kg / cart / Checkout / Order Completion
+  </div>
+
+  <div class="success-wrapper">
+    <div class="success-card">
+
+      <h2>Thank you for your purchase!</h2>
+
+      <p>
+        Your order will be processed within 24 hours<br>
+        during working days. we will notify you by email<br>
+        once your has been shipped
+      </p>
+
+      <div class="billing">
+        <h4>Billing address</h4>
+
+        <div class="billing-row">
+          <span>Name</span>
+          <span>Priya</span>
+        </div>
+
+        <div class="billing-row">
+          <span>Address</span>
+          <span>23/56, east street, chennai 627800</span>
+        </div>
+
+        <div class="billing-row">
+          <span>Phone</span>
+          <span>1234567890</span>
+        </div>
+
+        <div class="billing-row">
+          <span>Email</span>
+          <span>name@gmail.com</span>
+        </div>
+      </div>
+
+      <button class="back-btn">Back</button>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h4>PetPalozza</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li>Privacy policy</li>
+        <li>Refund & returns policy</li>
+        <li>Shipping policy</li>
+        <li>Terms & conditions</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <div class="social">📘 📸 ▶️ 🟢</div>
+
+      <h4 style="margin-top:15px;">Get in Touch</h4>
+      <p style="font-size:14px;">Call: +91-1234567890</p>
+      <p style="font-size:14px;">Email: support@petpalooza.com</p>
+
+      <h4 style="margin-top:15px;">For Subscribe,</h4>
+      <div class="subscribe">
+        <input type="email" placeholder="Email">
+        <button>Subscribe Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
